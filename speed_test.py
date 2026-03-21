@@ -1,6 +1,6 @@
 import timeit as tm
 
-def test_speed(xs, funcs, iterations=100):
+def test_speed(xs, funcs, control=None, iterations=100):
     for x in xs:
         print("---")
         print(f"Test input: {x}")
@@ -16,3 +16,7 @@ def test_speed(xs, funcs, iterations=100):
             print(f"Completed in time {elapsed:.5f}")
             out = func(x)
             print(f"Output: {out}")
+            # Do comparison to control
+            if control:
+                control_out = control(x)
+                print(f"Control value: {control_out}, difference: {100*(control_out-out)/out:.2f}%")

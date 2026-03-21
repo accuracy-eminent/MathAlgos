@@ -29,4 +29,4 @@ funcs = [
     ("Maclaurin series:", expa),
     ("Mulitplication and Maclaurin:", expb)
 ]
-test_speed(xs, funcs, 100)
+test_speed(xs, funcs, math.exp, 100)
